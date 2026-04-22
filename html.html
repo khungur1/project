@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial for responsive padding */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    background-color: #f4f4f4;
+}
+
+.content {
+    width: 90%; /* Fluid width */
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Modern way to add spacing between items */
+    padding: 20px 0;
+}
+
+.card {
+    text-align: center;
+    width: 400px;
+    max-width: 100%; /* Prevents horizontal scrolling on mobile */
+    height: 400px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Subtle lift effect */
+}
+
+/* Background Variations */
+.gradient-bg {
+    background-image: linear-gradient(to bottom, #9b9bf7, #a0fcff, #bdb6ff);
+}
+
+.image-bg {
+    background-image: url('../assets/MIKU.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Image inside the card */
+.card img {
+    margin-top: 15px;
+    width: 180px; /* Fixed size for the circle */
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+}
+
+/* Mobile Adjustment */
+@media screen and (max-width: 600px) {
+    .content {
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .card {
+        height: auto; /* Allow card to grow with text on mobile */
+        padding-bottom: 20px;
+    }
+}
